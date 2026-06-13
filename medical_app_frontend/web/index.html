@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="medical_app">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>medical_app</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+  (function() {
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const isMobile = /android|iPad|iPhone|iPod|Windows Phone/i.test(userAgent);
+    const isTablet = /iPad|Android(?!.*Mobile)/i.test(userAgent);
+    
+    let deviceType = 'desktop';
+    if (isTablet) deviceType = 'tablet';
+    else if (isMobile) deviceType = 'mobile';
+    
+    // Show popup only if not already dismissed
+    if (!localStorage.getItem('apkPromptDismissed')) {
+      const apkUrl = 'https://github.com/yourusername/diabtrack/releases/download/v1.0/app.apk'; // replace with actual GitHub release APK URL
+      
+      // Create modal HTML
+      const modal = document.createElement('div');
+      modal.id = 'apk-modal';
+      modal.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center;
+        z-index: 10000; font-family: sans-serif;
+      `;
+      modal.innerHTML = `
+        <div style="background: white; border-radius: 12px; padding: 24px; max-width: 90%; width: 320px; text-align: center;">
+          <h3>Get the App 📱</h3>
+          <p>Download DiabeTrack Care APK for a better experience on your ${deviceType}.</p>
+          <div style="display: flex; gap: 12px; margin-top: 20px; justify-content: center;">
+            <button id="apk-download-btn" style="background: #2E7D32; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Download APK</button>
+            <button id="apk-dismiss-btn" style="background: #9E9E9E; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Dismiss</button>
+          </div>
+          <p style="font-size: 12px; margin-top: 16px;">You can also install from GitHub Releases.</p>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      
+      document.getElementById('apk-download-btn').onclick = () => {
+        window.open(apkUrl, '_blank');
+        modal.remove();
+        localStorage.setItem('apkPromptDismissed', 'true');
+      };
+      document.getElementById('apk-dismiss-btn').onclick = () => {
+        modal.remove();
+        localStorage.setItem('apkPromptDismissed', 'true');
+      };
+    }
+  })();
+</script>
+</body>
+</html>
